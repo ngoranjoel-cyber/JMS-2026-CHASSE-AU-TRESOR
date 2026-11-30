@@ -154,7 +154,6 @@ else if(!(n>=1&&n<=7)){
  <div class="list" style="display:${got.length?'block':'none'}">${got.slice().sort((a,b)=>SH(t.e[a-1])-SH(t.e[b-1])).map(i=>`<div>« ${t.e[i-1]} »</div>`).join('')}</div>
  <div class="win" style="display:${got.length===7?'block':'none'}"><b>Bravo, les 7 sont trouvées !</b>Remettez les expressions dans l’ordre pour reconstituer votre phrase, puis présentez-la à l’animateur et au jury.</div>
  ${hintBlock(k,got)}
- <a class="tm" style="background:linear-gradient(180deg,#26406B,#16294B);color:#D9BC73" href="?v=p">← Changer d’équipe</a>
  <div class="foot">JOURNÉE MONDIALE DE LUTTE CONTRE LE SIDA · 1ER DÉCEMBRE 2026</div>`;
  const upd=async()=>{const r=await api({action:'status'});if(!r||!r.teams||!Array.isArray(r.teams[k]))return;let g=[];try{g=JSON.parse(localStorage.getItem('jmls26_'+k)||'[]')}catch(e){}
   const m=[...new Set([...g,...r.teams[k]])].sort((a,b)=>a-b);try{localStorage.setItem('jmls26_'+k,JSON.stringify(m))}catch(e){}
