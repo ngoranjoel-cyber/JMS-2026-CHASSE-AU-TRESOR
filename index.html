@@ -154,7 +154,13 @@ else if(!(n>=1&&n<=7)){
  <div class="win" style="display:${got.length===7?'block':'none'}"><b>Bravo, les 7 sont trouvées !</b>Remettez les expressions dans l’ordre pour reconstituer votre phrase, puis présentez-la à l’animateur et au jury.</div>
  ${hintBlock(k,got)}
  <a class="tm" style="background:linear-gradient(180deg,#26406B,#16294B);color:#D9BC73" href="?v=p">← Changer d’équipe</a>
- <div class="foot">JOURNÉE MONDIALE DE LUTTE CONTRE LE SIDA · 1ER DÉCEMBRE 2026</div>`;}
+ <div class="foot">JOURNÉE MONDIALE DE LUTTE CONTRE LE SIDA · 1ER DÉCEMBRE 2026</div>`;
+ const upd=async()=>{const r=await api({action:'status'});if(!r||!r.teams||!Array.isArray(r.teams[k]))return;let g=[];try{g=JSON.parse(localStorage.getItem('jmls26_'+k)||'[]')}catch(e){}
+  const m=[...new Set([...g,...r.teams[k]])].sort((a,b)=>a-b);try{localStorage.setItem('jmls26_'+k,JSON.stringify(m))}catch(e){}
+  const d=document.querySelector('.dots'),c=document.querySelector('.cnt'),l=document.querySelector('.list'),w=document.querySelector('.win');if(!d||!c||!l||!w)return;
+  d.innerHTML=[1,2,3,4,5,6,7].map(i=>`<i class="${m.includes(i)?'on':''}">${i}</i>`).join('');c.textContent=m.length+' / 7 expressions trouvées';
+  l.style.display=m.length?'block':'none';l.innerHTML=m.map(i=>`<div><small>CACHETTE N° ${i}</small>« ${t.e[i-1]} »</div>`).join('');w.style.display=m.length===7?'block':'none'};
+ upd();setInterval(upd,8000);}
 else{
  const t=T[k],r=document.documentElement.style;r.setProperty('--b1',t.b1);r.setProperty('--b2',t.b2);r.setProperty('--gc',t.gc);r.setProperty('--glow',t.g);r.setProperty('--rf',t.rf);r.setProperty('--lx',t.lx);r.setProperty('--ec',{rouge:'#D3122B',bleue:'#1565C0',verte:'#1B8A3F',jaune:'#E09A00'}[k]);
  const key='jmls26_'+k;let got=[];try{got=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
