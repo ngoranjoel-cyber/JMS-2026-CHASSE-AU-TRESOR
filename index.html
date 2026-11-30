@@ -20,7 +20,7 @@ body{margin:0;min-height:100vh;display:flex;justify-content:center;font-family:I
 .bub svg{width:24px;height:24px;stroke:#2B3F63;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
 .card{position:relative;z-index:2;margin:36px 18px 0 22px;background:linear-gradient(180deg,#F8F2E1,#F0E7CF);border-radius:16px;padding:26px 24px 24px;box-shadow:0 16px 30px rgba(70,50,10,.28),0 2px 6px rgba(70,50,10,.18),inset 0 0 0 1px rgba(255,255,255,.7)}
 .lab{font-family:'Playfair Display','Lora',Georgia,serif;font-size:15px;font-weight:700;letter-spacing:1.6px;color:#B0914E;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.expr{margin:12px 0 0;font-family:'Playfair Display','Lora',Georgia,serif;font-size:46px;line-height:1.08;font-weight:800;word-break:break-word;background:linear-gradient(180deg,#E3C77D 0%,#B58D3E 48%,#8E6A24 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(255,255,255,.7)) drop-shadow(0 3px 3px rgba(80,55,10,.25))}
+.expr{margin:12px 0 0;font-family:'Playfair Display','Lora',Georgia,serif;font-size:46px;line-height:1.08;font-weight:800;word-break:break-word;color:var(--ec,#8E6A24);text-shadow:0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(60,40,10,.18)}
 .fact{margin:22px 0 0;background:#FFFEFA;border-radius:9px;border-left:6px solid #1B2F5B;padding:14px 18px 14px 16px;box-shadow:0 6px 14px rgba(70,50,10,.22)}
 .fact b{display:block;font-size:14.5px;letter-spacing:2.2px;font-weight:800;color:#14243F;margin-bottom:6px}
 .fact p{margin:0;font-size:20.5px;line-height:1.3;color:#1A2740;font-weight:500}
@@ -38,7 +38,7 @@ body{margin:0;min-height:100vh;display:flex;justify-content:center;font-family:I
 .btn.mt{margin-top:20px;color:#13294B;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,rgba(0,0,0,.08) 1px 2px),linear-gradient(180deg,#9EA2A9,#6E7279 50%,#8E9299);box-shadow:0 8px 16px rgba(30,30,35,.45),inset 0 1px 0 rgba(255,255,255,.5)}
 .btn.mt:before{border-color:rgba(20,30,50,.55)}
 .list{position:relative;z-index:2;margin:16px 22px 0;background:#FFFEFA;border-radius:14px;padding:6px 18px;display:none;box-shadow:0 10px 24px rgba(70,50,10,.25)}
-.list div{padding:12px 0;border-bottom:1px solid #EADFC4;font-family:'Playfair Display','Lora',Georgia,serif;font-size:21px;font-weight:700;color:var(--lx)}.list div:last-child{border:0}
+.list div{padding:12px 0;border-bottom:1px solid #EADFC4;font-family:'Playfair Display','Lora',Georgia,serif;font-size:21px;font-weight:700;color:var(--ec,var(--lx))}.list div:last-child{border:0}
 .list small{display:block;font-family:Inter,system-ui,Arial,sans-serif;font-size:11px;letter-spacing:2px;color:#8A8F99;font-weight:700;margin-bottom:2px}
 .foot{position:relative;z-index:2;text-align:center;margin:30px 22px 0;font-size:13px;letter-spacing:1.6px;line-height:1.5;color:#14243F;font-weight:500}
 .hints{position:relative;z-index:2;margin:22px 22px 0;background:linear-gradient(180deg,#F8F2E1,#F0E7CF);border-radius:14px;padding:16px 18px;box-shadow:0 10px 22px rgba(70,50,10,.25),inset 0 0 0 1px rgba(255,255,255,.7);border-left:6px solid var(--gc)}.hints b{display:block;font-size:13px;letter-spacing:2.4px;color:#8A6A2A;margin-bottom:8px}.hints p{margin:0 0 8px;font-family:'Playfair Display','Lora',Georgia,serif;font-size:21px;font-weight:700;color:#14243F;line-height:1.25}.hints p:last-child{margin:0}
@@ -145,7 +145,7 @@ if(!T[k]&&v==='a'){adminView();}
 else if(!T[k]&&v==='p'){app.innerHTML=bg+net+head+`<div class="hero"><h1>CHASSE AU TRÉSOR</h1><p>Scanne les QR codes cachés de <b>ta couleur</b>. Chacun révèle une expression de ta phrase.<br><br>Choisis ton équipe pour retrouver les expressions déjà trouvées.</p></div>`+TEAMS.map(teamBtn).join('')+'<a class="tm" style="background:linear-gradient(180deg,#26406B,#16294B);color:#D9BC73" href="./">← Retour</a><div class="foot">JOURNÉE MONDIALE DE LUTTE CONTRE LE SIDA · 1ER DÉCEMBRE 2026</div>';}
 else if(!T[k]){app.innerHTML=bg+net+head+`<div class="hero"><h1>CHASSE AU TRÉSOR</h1><p>Bienvenue ! Qui es-tu ?</p></div><a class="tm" style="background:linear-gradient(180deg,#1E3560,#0F1F3F);color:#E3C77D;margin-top:22px;padding:26px 22px;font-size:22px" href="?v=p">PARTICIPANT<small>→</small></a><a class="tm" style="background:linear-gradient(180deg,#9EA2A9,#6E7279);color:#13294B;padding:26px 22px;font-size:22px;text-shadow:none" href="?v=a">ADMIN<small style="font-size:18px">🔒</small></a><div class="foot">JOURNÉE MONDIALE DE LUTTE CONTRE LE SIDA · 1ER DÉCEMBRE 2026</div>`;}
 else if(!(n>=1&&n<=7)){
- const t=T[k],r=document.documentElement.style;r.setProperty('--b1',t.b1);r.setProperty('--b2',t.b2);r.setProperty('--gc',t.gc);r.setProperty('--glow',t.g);r.setProperty('--rf',t.rf);r.setProperty('--lx',t.lx);
+ const t=T[k],r=document.documentElement.style;r.setProperty('--b1',t.b1);r.setProperty('--b2',t.b2);r.setProperty('--gc',t.gc);r.setProperty('--glow',t.g);r.setProperty('--rf',t.rf);r.setProperty('--lx',t.lx);r.setProperty('--ec',{rouge:'#D3122B',bleue:'#1565C0',verte:'#1B8A3F',jaune:'#E09A00'}[k]);
  let got=[];try{got=JSON.parse(localStorage.getItem('jmls26_'+k)||'[]')}catch(e){}
  const dots=[1,2,3,4,5,6,7].map(i=>`<i class="${got.includes(i)?'on':''}">${i}</i>`).join('');
  app.innerHTML=bg+net+head+`<div class="band"><div class="t">CHASSE AU TRÉSOR · ÉQUIPE ${t.n}</div><img class="rib" src="${RIB}" alt=""></div>
@@ -156,7 +156,7 @@ else if(!(n>=1&&n<=7)){
  <a class="tm" style="background:linear-gradient(180deg,#26406B,#16294B);color:#D9BC73" href="?v=p">← Changer d’équipe</a>
  <div class="foot">JOURNÉE MONDIALE DE LUTTE CONTRE LE SIDA · 1ER DÉCEMBRE 2026</div>`;}
 else{
- const t=T[k],r=document.documentElement.style;r.setProperty('--b1',t.b1);r.setProperty('--b2',t.b2);r.setProperty('--gc',t.gc);r.setProperty('--glow',t.g);r.setProperty('--rf',t.rf);r.setProperty('--lx',t.lx);
+ const t=T[k],r=document.documentElement.style;r.setProperty('--b1',t.b1);r.setProperty('--b2',t.b2);r.setProperty('--gc',t.gc);r.setProperty('--glow',t.g);r.setProperty('--rf',t.rf);r.setProperty('--lx',t.lx);r.setProperty('--ec',{rouge:'#D3122B',bleue:'#1565C0',verte:'#1B8A3F',jaune:'#E09A00'}[k]);
  const key='jmls26_'+k;let got=[];try{got=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
  if(!got.includes(n)){got.push(n);try{localStorage.setItem(key,JSON.stringify(got))}catch(e){}}
  api({action:'log',e:k,n:n});
