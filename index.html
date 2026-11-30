@@ -72,6 +72,7 @@ function revealHints(k){let got=[];try{got=JSON.parse(localStorage.getItem('jmls
  api({action:'hint',e:k}).then(()=>location.reload());setTimeout(()=>location.reload(),2500);}
 const q=new URLSearchParams(location.search);const k=(q.get('e')||'').toLowerCase();const n=parseInt(q.get('n'),10);
 const app=document.getElementById('app');
+const SH=e=>[...e].reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,17);
 const API='https://script.google.com/macros/s/AKfycbxgIb_IRRGte_innsXtjrEWr4O8aQM9psdV2k_5wzPi4vJt_ingYVLt8gLEsQa2wqoZrw/exec';
 const TEAMS=['rouge','bleue','verte','jaune'];
 const v=(q.get('v')||'').toLowerCase();
@@ -150,7 +151,7 @@ else if(!(n>=1&&n<=7)){
  const dots=[1,2,3,4,5,6,7].map(i=>`<i class="${got.includes(i)?'on':''}">${i}</i>`).join('');
  app.innerHTML=bg+net+head+`<div class="band"><div class="t">CHASSE AU TRÉSOR · ÉQUIPE ${t.n}</div><img class="rib" src="${RIB}" alt=""></div>
  <div class="dots">${dots}</div><div class="cnt">${got.length} / 7 expressions trouvées</div>
- <div class="list" style="display:${got.length?'block':'none'}">${got.slice().sort((a,b)=>a-b).map(i=>`<div><small>CACHETTE N° ${i}</small>« ${t.e[i-1]} »</div>`).join('')}</div>
+ <div class="list" style="display:${got.length?'block':'none'}">${got.slice().sort((a,b)=>SH(t.e[a-1])-SH(t.e[b-1])).map(i=>`<div>« ${t.e[i-1]} »</div>`).join('')}</div>
  <div class="win" style="display:${got.length===7?'block':'none'}"><b>Bravo, les 7 sont trouvées !</b>Remettez les expressions dans l’ordre pour reconstituer votre phrase, puis présentez-la à l’animateur et au jury.</div>
  ${hintBlock(k,got)}
  <a class="tm" style="background:linear-gradient(180deg,#26406B,#16294B);color:#D9BC73" href="?v=p">← Changer d’équipe</a>
@@ -159,7 +160,7 @@ else if(!(n>=1&&n<=7)){
   const m=[...new Set([...g,...r.teams[k]])].sort((a,b)=>a-b);try{localStorage.setItem('jmls26_'+k,JSON.stringify(m))}catch(e){}
   const d=document.querySelector('.dots'),c=document.querySelector('.cnt'),l=document.querySelector('.list'),w=document.querySelector('.win');if(!d||!c||!l||!w)return;
   d.innerHTML=[1,2,3,4,5,6,7].map(i=>`<i class="${m.includes(i)?'on':''}">${i}</i>`).join('');c.textContent=m.length+' / 7 expressions trouvées';
-  l.style.display=m.length?'block':'none';l.innerHTML=m.map(i=>`<div><small>CACHETTE N° ${i}</small>« ${t.e[i-1]} »</div>`).join('');w.style.display=m.length===7?'block':'none'};
+  l.style.display=m.length?'block':'none';l.innerHTML=m.slice().sort((a,b)=>SH(t.e[a-1])-SH(t.e[b-1])).map(i=>`<div>« ${t.e[i-1]} »</div>`).join('');w.style.display=m.length===7?'block':'none'};
  upd();setInterval(upd,8000);}
 else{
  const t=T[k],r=document.documentElement.style;r.setProperty('--b1',t.b1);r.setProperty('--b2',t.b2);r.setProperty('--gc',t.gc);r.setProperty('--glow',t.g);r.setProperty('--rf',t.rf);r.setProperty('--lx',t.lx);r.setProperty('--ec',{rouge:'#D3122B',bleue:'#1565C0',verte:'#1B8A3F',jaune:'#E09A00'}[k]);
@@ -179,7 +180,7 @@ else{
  <div class="win" style="display:${done?'block':'none'}"><b>Bravo, les 7 sont trouvées !</b>Remettez les expressions dans l’ordre pour reconstituer votre phrase, puis présentez-la à l’animateur et au jury.</div>
  ${hintBlock(k,got)}
  <button class="btn dn" onclick="var l=document.getElementById('lst');l.style.display=l.style.display==='block'?'none':'block'">Voir mes expressions</button>
- <div class="list" id="lst">${got.slice().sort((a,b)=>a-b).map(i=>`<div><small>CACHETTE N° ${i}</small>« ${t.e[i-1]} »</div>`).join('')}</div>
+ <div class="list" id="lst">${got.slice().sort((a,b)=>SH(t.e[a-1])-SH(t.e[b-1])).map(i=>`<div>« ${t.e[i-1]} »</div>`).join('')}</div>
  <button class="btn mt" onclick="if(confirm('Effacer les expressions trouvées sur ce téléphone ?')){try{localStorage.removeItem('${key}');localStorage.removeItem('${key}_h')}catch(e){};location.reload()}">Recommencer</button>
  <div class="foot">JOURNÉE MONDIALE DE LUTTE CONTRE LE SIDA · 1ER DÉCEMBRE 2026</div>`;
 }
